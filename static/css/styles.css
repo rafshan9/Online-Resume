@@ -1,0 +1,138 @@
+/*Define maroon color theme*/
+
+:root {
+    --bg-color : #250005;
+    --text-main: #f0e6e6;
+    --text-muted: #a4767c;
+    --accent: #ff4d6d;
+    --card-hover: rgba(255, 77, 109, 0.05);
+    --mouse-x: 10%;
+    --mouse-y: 10%;
+}
+
+body {
+    background: radial-gradient(
+        600px circle at var(--mouse-x) var(--mouse-y), /* The actual light source */
+        rgba(255, 77, 109, 0.1), /* Bright center spot (light pink) */
+        rgba(255, 77, 109, 0.0) 50% /* Fading out to transparent */
+    );
+    background-color: var(--bg-color);
+    color: var(--text-main);
+    font-family: 'Segoe UI', Tahoma, Geneva, Verdana, sans-serif';
+}
+
+/*Typography*/
+/* Typography and Global Styles */
+h1, h2, h3 {
+    color: var(--text-main); /* Pure white for headings */
+    font-weight: bold;
+}
+
+a { 
+    color: var(--text-main); 
+    text-decoration: none; 
+    transition: 0.3s; 
+}
+a:hover { 
+    color: var(--accent); /* Turn bright pink on hover */
+}
+
+/*The glass project cards*/
+.project-card {
+    padding: 25px;
+    margin-bottom: 20px;
+    border-radius: 8px;
+    border: 1px solid transparent;
+    transition: all 0.3s ease;
+}
+
+.project-card:hover {
+    background-color: var(--card-hover);
+    border: 1px solid rgba(255, 77, 109, 0.3);
+    box-shadow: 0 4px 20px rgba(0,0,0,0.2);
+    cursor: pointer;
+}
+
+/*tech stack*/
+.tech-badge {
+    background-color: rgba(255, 77, 109, 0.1);
+    color: var(--accent);
+    padding: 5px 12px;
+    border-radius: 15px;
+    font-size: 0.8rem;
+    margin-right: 5px;
+    cursor: default;
+}
+
+
+/*spotlight effect*/
+
+/* 1. Make the dimming rule super strong */
+.scrollable-content.dimmed section {
+    opacity: 0.3 !important; /* We force the dimming with !important */
+}
+
+/* 2. Make the highlight rule super strong */
+.scrollable-content section.highlight {
+    opacity: 1 !important;
+}
+
+/* Make navigation links more JS-friendly */
+.nav-link {
+    transition: color 0.3s ease;
+}
+
+
+/* --- NAVIGATION LINE EFFECT --- */
+
+/* 1. Initial Setup for all navigation links */
+.col-lg-5 .nav-link { 
+    /* Make space for the line next to the text */
+    position: relative;
+    padding-left: 60px !important; 
+    /* Set the initial color to the dim text */
+    color: var(--text-muted) !important;
+    font-weight: 500;
+    transition: all 0.3s ease;
+}
+
+/* 2. Create the Line (using ::before) */
+.col-lg-5 .nav-link::before {
+    content: "";
+    position: absolute;
+    top: 50%;
+    left: 10px; /* Starts at the edge of the padding */
+    height: 3px;
+    width: 10px; /* Initial short length */
+    background-color: var(--text-muted);
+    transform: translateY(-50%);
+    /* Enable smooth animation for the width and color */
+    transition: width 0.3s ease, background-color 0.3s ease, color 0.3s ease;
+}
+
+/* 3. The Hover State (The Expansion and Brightening) */
+.col-lg-5 .nav-link:hover {
+    color: var(--text-main) !important; /* Text brightens to main color */
+    transform: translateX(5px);
+}
+
+.col-lg-5 .nav-link:hover::before {
+    width: 35px; /* Line expands to be longer */
+    background-color: var(--text-main); /* Line brightens */
+}
+
+/* --- MOBILE LAYOUT OVERRIDES (The Unsticking) --- */
+@media (max-width: 992px) {
+    /* Target the sidebar class to disable height and stickiness */
+    .vh-100 {
+        height: auto !important; /* Allows the section to collapse and flow normally */
+    }
+    .sticky-top {
+        position: static !important; /* Disables the sticky effect */
+    }
+    
+    /* Make left column text slightly smaller on mobile */
+    .display-3 {
+        font-size: 2.5rem !important;
+    }
+}
